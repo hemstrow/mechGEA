@@ -448,17 +448,15 @@ sbatch example_slurm_array_job.sh
 
 ## Citation
 
-If you use mechGEA, please also cite:
+If you use mechGEA, please also cite: \> Goel, N., Bossu, C.M., Yi, S.,
+Robertson, E.C., Brown, T.M., Bolton, \> P.E., Vernasco, B.J., Amirkhiz,
+R.G., Zavaleta, E., Ruegg, K.C. & \> Hooten, M.B. (2026). Identifying
+adaptive variation in spatially \> structured populations using
+low-coverage whole-genome sequencing \> data. *Molecular Biology and
+Evolution*, 43(10), msag255. \> <https://doi.org/10.1093/molbev/msag255>
 
 > Goel, N., Bossu, C.M., Van Ee, J.J., Zavaleta, E., Ruegg, K.C. &
 > Hooten, M.B. (2025). Identifying genomic adaptation to local climate
 > using a mechanistic evolutionary model. *Methods in Ecology and
 > Evolution*, 16(10), 2448–2460.
 > <https://doi.org/10.1111/2041-210X.70117>
-
-> Goel, N., Bossu, C.M., Yi, S., Robertson, E.C., Brown, T.M., Bolton,
-> P.E., Vernasco, B.J., Amirkhiz, R.G., Zavaleta, E., Ruegg, K.C. &
-> Hooten, M.B. (2026). Identifying adaptive variation in spatially
-> structured populations using low-coverage whole-genome sequencing
-> data. *Molecular Biology and Evolution*, 43(10), msag255.
-> <https://doi.org/10.1093/molbev/msag255>
