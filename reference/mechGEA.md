@@ -169,11 +169,13 @@ plot_gea(
 
 - k_sd:
 
-  numeric, default 4. NIKUNJ HERE PLEASE!
+  numeric, default 4. A parameter to control the precision of the beta
+  distribution in the process model.
 
 - p0:
 
-  numeric, default 20. NIKUNJ HERE PLEASE!
+  numeric, default 20. A parameter that regulates the regularization of
+  sensitivity coefficient.
 
 - seed:
 
@@ -183,7 +185,10 @@ plot_gea(
 
   character, default "migration_fast". Choice of model for estimating
   migration. Options are "migration_fast" or "migration_M3b". See
-  details. NIKUNJ HERE PLEASE!
+  details. The "migration_fast" only models D\_(kk') for k!=k' in
+  equation (9) of Goel et al. (2026). The "migration_M3b" migration also
+  models D\_(kk') for k=k'. If "migration_fast" do not converge, use
+  "migration_M3b"
 
 - max_attempts_mig:
 
@@ -234,12 +239,13 @@ plot_gea(
 
 - mig_plot_topn:
 
-  integer, default 2. Number of migratory connections to consider for
-  each pixel when plotting migration networks. NIKUNJ HERE PLEASE!
+  integer, default 2. This number dictates the minimum number of
+  connections that are plotted for each deme irrespective of if they
+  meet the mig_plot_threshold criterion.
 
 - mig_plot_binsize:
 
-  integer, default 1. NIKUNJ HERE PLEASE!
+  integer, default 1. NIKUNJ HERE PLEASE! YOU CAN REMOVE THIS
 
 - chains_gea:
 
