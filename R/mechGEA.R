@@ -34,12 +34,16 @@
 #'   the total number of provided loci. Ignored if \code{migration_results} are
 #'   provided; if less than 1000, will be set to 1000 or the number of loci
 #'   in the dataset.
-#' @param k_sd numeric, default 4. NIKUNJ HERE PLEASE!
-#' @param p0 numeric, default 20. NIKUNJ HERE PLEASE!
+#' @param k_sd numeric, default 4. A parameter to control the precision of the 
+#' beta distribution in the process model.
+#' @param p0 numeric, default 20. A parameter that regulates the regularization of
+#' sensitivity coefficient.
 #' @param seed integer, default 42. Seed used for all model steps.
 #' @param migration_model character, default "migration_fast". Choice of model
 #'   for estimating migration. Options are "migration_fast" or "migration_M3b".
-#'   See details. NIKUNJ HERE PLEASE!
+#'   See details. The "migration_fast" only models D_(kk') for k!=k' in
+#'  equation (9) of Goel et al. (2026). The "migration_M3b" migration also 
+#'  models D_(kk') for k=k'. If "migration_fast" do not converge, use "migration_M3b".  
 #' @param max_attempts_mig integer, default 10. Number of times to try fitting
 #'   the migration model. If the model does not converge after
 #'   \code{max_attempts_mig} tries, the best fit model will be used.
@@ -60,10 +64,10 @@
 #' @param mig_plot_threshold numeric, default 0.4. For plotting migration model
 #'   results, controls the migration strength threshold above which migration
 #'   connections will be included in networks.
-#' @param mig_plot_topn integer, default 2. Number of migratory connections to
-#'   consider for each pixel when plotting migration networks. NIKUNJ HERE
-#'   PLEASE!
-#' @param mig_plot_binsize integer, default 1. NIKUNJ HERE PLEASE!
+#' @param mig_plot_topn integer, default 2. This number dictates the minimum number
+#' of connections that are plotted for each deme irrespective of if they meet the 
+#' mig_plot_threshold criterion.
+#' @param mig_plot_binsize integer, default 1. NIKUNJ HERE PLEASE! YOU CAN REMOVE THIS
 #' @param chains_gea integer, default 2. Number of chains to run for the GEA
 #'   model.
 #' @param refresh_gea integer, default 200. Controls how often model progress is

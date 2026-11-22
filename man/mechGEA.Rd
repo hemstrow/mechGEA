@@ -148,15 +148,19 @@ the total number of provided loci. Ignored if \code{migration_results} are
 provided; if less than 1000, will be set to 1000 or the number of loci
 in the dataset.}
 
-\item{k_sd}{numeric, default 4. NIKUNJ HERE PLEASE!}
+\item{k_sd}{numeric, default 4. A parameter to control the precision of the 
+beta distribution in the process model.}
 
-\item{p0}{numeric, default 20. NIKUNJ HERE PLEASE!}
+\item{p0}{numeric, default 20. A parameter that regulates the regularization of
+sensitivity coefficient.}
 
 \item{seed}{integer, default 42. Seed used for all model steps.}
 
 \item{migration_model}{character, default "migration_fast". Choice of model
 for estimating migration. Options are "migration_fast" or "migration_M3b".
-See details. NIKUNJ HERE PLEASE!}
+See details. The "migration_fast" only models D_(kk') for k!=k' in
+equation (9) of Goel et al. (2026). The "migration_M3b" migration also 
+models D_(kk') for k=k'. If "migration_fast" do not converge, use "migration_M3b"}
 
 \item{max_attempts_mig}{integer, default 10. Number of times to try fitting
 the migration model. If the model does not converge after
@@ -187,11 +191,11 @@ reported during Bayesian migration model fitting.}
 results, controls the migration strength threshold above which migration
 connections will be included in networks.}
 
-\item{mig_plot_topn}{integer, default 2. Number of migratory connections to
-consider for each pixel when plotting migration networks. NIKUNJ HERE
-PLEASE!}
+\item{mig_plot_topn}{integer, default 2. This number dictates the minimum number
+of connections that are plotted for each deme irrespective of if they meet the 
+mig_plot_threshold criterion.}
 
-\item{mig_plot_binsize}{integer, default 1. NIKUNJ HERE PLEASE!}
+\item{mig_plot_binsize}{integer, default 1. NIKUNJ HERE PLEASE! YOU CAN REMOVE THIS}
 
 \item{chains_gea}{integer, default 2. Number of chains to run for the GEA
 model.}
