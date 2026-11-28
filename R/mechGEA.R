@@ -143,9 +143,9 @@
 #' * stan_data and migration_data: Formatted data which was used by the GEA and
 #' migration models.
 #'
-#' 1_stan_data.RDS: A data list for inputs to [].stan to run the GEA.
-#' 1_migration_data.RDS: A data list for inputs to [].stan to estimate migration
-#' rates.
+#' 1_stan_data.RDS: A data list for inputs to structured.stan to run the GEA.
+#' 1_migration_data.RDS: A data list for inputs to migration_fast.stan.stan to 
+#' estimate migration rates.
 #' 2_migration.RDS: Estimates of mean migration rate.
 #' migration_map.pdf: A plot of relative migration rates as a function of
 #' distance and a network showing the migration rates on a 2D geographical map.
