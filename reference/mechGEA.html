@@ -220,9 +220,10 @@ sensitivity coefficient.</p></dd>
 <dt id="arg-migration-model">migration_model<a class="anchor" aria-label="anchor" href="#arg-migration-model"></a></dt>
 <dd><p>character, default "migration_fast". Choice of model
 for estimating migration. Options are "migration_fast" or "migration_M3b".
-See details. The "migration_fast" only models D_(kk') for k!=k' in
-equation (9) of Goel et al. (2026). The "migration_M3b" migration also
-models D_(kk') for k=k'. If "migration_fast" do not converge, use "migration_M3b"</p></dd>
+See details. The "migration_fast" only models D_(kk') for k!=k' in equation
+(9) of Goel et al. (2026). The "migration_M3b" migration also models
+D_(kk') for k=k'. If "migration_fast" does not converge, use
+"migration_M3b".</p></dd>
 
 
 <dt id="arg-max-attempts-mig">max_attempts_mig<a class="anchor" aria-label="anchor" href="#arg-max-attempts-mig"></a></dt>
@@ -380,9 +381,38 @@ each locus vs each environmental variable.</p></li>
 patches.</p></li>
 <li><p>GEA_plots: Manhattan plot, model fit visualization, and migration-selection
 balances for each significant correlation from the GEA.</p></li>
-<li><p>stan_and_migration_data: Formatted data which was used by the GEA and
+<li><p>stan_data and migration_data: Formatted data which was used by the GEA and
 migration models.</p></li>
-</ul></div>
+</ul><p>The model also saves the following outputs to 'files' or 'plots'
+directories:</p><ul><li><p>1_stan_data.RDS: A data list for inputs to structured.stan to run the GEA.</p></li>
+<li><p>1_migration_data.RDS: A data list for inputs to migration_fast.stan to
+estimate migration rates.</p></li>
+<li><p>2_migration.RDS: Estimates of mean migration rate.
+migration_map.pdf: A plot of relative migration rates as a function of
+distance and a network showing the migration rates on a 2D geographical map.</p></li>
+<li><p>4_rho_kappa_mu_draw.RDS: posterior draws for rho, kappa, and mu</p></li>
+<li><p>4_beta_draw.RDS: posterior draws for sensitivity coefficients for each pair
+of environment and loci</p></li>
+<li><p>4_tau_draw.RDS: posterior draws for tau</p></li>
+<li><p>4_beta_summary.RDS: summary statistics for the posterior distribution for
+sensitivity coefficients for each pair of environment and loci</p></li>
+<li><p>4_mlog_p.RDS: negative log probability that the sensitivity coefficients
+includes zero. They also represent the height of the Manhattan plot.</p></li>
+<li><p>5_adaptive_loci.RDS: A list of inferred statistically significant loci and
+corresponding environmental variable.</p></li>
+<li><p>manhattan.pdf: A plot of negative log probability that the sensitivity
+coefficients includes zero as a function of loci location. Each location has
+N_env points corresponding to each environmental variable</p></li>
+<li><p>migration_sel_balance.pdf: A plot showing deviations of the allele freq.
+from the response curve due to migration selection balance</p></li>
+<li><p>GE_association.pdf: pots showing the best fit line between logit
+transformation of allele frequencies in demes and environmental variables for
+statistically significant loci.</p></li>
+<li><p>6_Neff.RDS: A list of N_eff calculated analytically and usign stan for a
+subset of loci.</p></li>
+</ul><p>Lastly, some stan models and their compilations will also be added to the
+'stan' directory.</p>
+    </div>
     <div class="section level2">
     <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a></h2>
 
