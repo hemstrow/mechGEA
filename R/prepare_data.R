@@ -334,6 +334,9 @@ prepare_metadata <- function(sample_meta,
   # mean envs per patch
   targets <- colnames(dt)
   targets <- targets[targets %notin% c("patch", "ind_id", "geometry")]
+  if(any(is.na(.fix..call(dt[,..targets])))){
+    stop("Some NA environmental values found. These will cause downstream errors.\n")
+  }
   if(env_mean_method == "unweighted"){
     envs <- dt[,lapply(.SD, mean), by = patch, .SDcols = targets]
     ptchs <- envs$patch

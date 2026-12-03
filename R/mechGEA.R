@@ -283,6 +283,9 @@ mechGEA <- function(Phred, patch_info, patches_xy, env,
 
   msg <- character()
   # env
+  if(any(is.na(env[,!colnames(env) == "patch"]))){
+    stop("Some NA enivronmental variables found. These will cause downstream issues.\n")
+  }
   sds <- matrixStats::colSds(as.matrix(env[,!colnames(env) == "patch"]))
   if(any(round(sds, 3) != 1)){
     msg <- c(msg, "All environmental variables are expected to be Z-scaled: (X - mean(X))/sd(X). Some column standard deviations are not 1.")
