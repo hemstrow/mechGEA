@@ -148,7 +148,7 @@ the total number of provided loci. Ignored if \code{migration_results} are
 provided; if less than 1000, will be set to 1000 or the number of loci
 in the dataset.}
 
-\item{k_sd}{numeric, default 4. A parameter to control the precision of the 
+\item{k_sd}{numeric, default 4. A parameter to control the precision of the
 beta distribution in the process model.}
 
 \item{p0}{numeric, default 20. A parameter that regulates the regularization of
@@ -158,9 +158,10 @@ sensitivity coefficient.}
 
 \item{migration_model}{character, default "migration_fast". Choice of model
 for estimating migration. Options are "migration_fast" or "migration_M3b".
-See details. The "migration_fast" only models D_(kk') for k!=k' in
-equation (9) of Goel et al. (2026). The "migration_M3b" migration also 
-models D_(kk') for k=k'. If "migration_fast" do not converge, use "migration_M3b"}
+See details. The "migration_fast" only models D_(kk') for k!=k' in equation
+(9) of Goel et al. (2026). The "migration_M3b" migration also models
+D_(kk') for k=k'. If "migration_fast" does not converge, use
+"migration_M3b".}
 
 \item{max_attempts_mig}{integer, default 10. Number of times to try fitting
 the migration model. If the model does not converge after
@@ -192,7 +193,7 @@ results, controls the migration strength threshold above which migration
 connections will be included in networks.}
 
 \item{mig_plot_topn}{integer, default 2. This number dictates the minimum number
-of connections that are plotted for each deme irrespective of if they meet the 
+of connections that are plotted for each deme irrespective of if they meet the
 mig_plot_threshold criterion.}
 
 \item{mig_plot_binsize}{integer, default 1. NIKUNJ HERE PLEASE! YOU CAN REMOVE THIS}
@@ -264,9 +265,43 @@ each locus vs each environmental variable.
 patches.
 \item GEA_plots: Manhattan plot, model fit visualization, and migration-selection
 balances for each significant correlation from the GEA.
-\item stan_and_migration_data: Formatted data which was used by the GEA and
+\item stan_data and migration_data: Formatted data which was used by the GEA and
 migration models.
 }
+
+The model also saves the following outputs to 'files' or 'plots'
+directories:
+\itemize{
+\item 1_stan_data.RDS: A data list for inputs to structured.stan to run the GEA.
+\item 1_migration_data.RDS: A data list for inputs to migration_fast.stan to
+estimate migration rates.
+\item 2_migration.RDS: Estimates of mean migration rate.
+migration_map.pdf: A plot of relative migration rates as a function of
+distance and a network showing the migration rates on a 2D geographical map.
+\item 4_rho_kappa_mu_draw.RDS: posterior draws for rho, kappa, and mu
+\item 4_beta_draw.RDS: posterior draws for sensitivity coefficients for each pair
+of environment and loci
+\item 4_tau_draw.RDS: posterior draws for tau
+\item 4_beta_summary.RDS: summary statistics for the posterior distribution for
+sensitivity coefficients for each pair of environment and loci
+\item 4_mlog_p.RDS: negative log probability that the sensitivity coefficients
+includes zero. They also represent the height of the Manhattan plot.
+\item 5_adaptive_loci.RDS: A list of inferred statistically significant loci and
+corresponding environmental variable.
+\item manhattan.pdf: A plot of negative log probability that the sensitivity
+coefficients includes zero as a function of loci location. Each location has
+N_env points corresponding to each environmental variable
+\item migration_sel_balance.pdf: A plot showing deviations of the allele freq.
+from the response curve due to migration selection balance
+\item GE_association.pdf: pots showing the best fit line between logit
+transformation of allele frequencies in demes and environmental variables for
+statistically significant loci.
+\item 6_Neff.RDS: A list of N_eff calculated analytically and usign stan for a
+subset of loci.
+}
+
+Lastly, some stan models and their compilations will also be added to the
+'stan' directory.
 }
 \description{
 Core functions for the mechanistic GEA-with-migration pipeline, producing

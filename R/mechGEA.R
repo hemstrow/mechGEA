@@ -41,10 +41,10 @@
 #' @param seed integer, default 42. Seed used for all model steps.
 #' @param migration_model character, default "migration_fast". Choice of model
 #'   for estimating migration. Options are "migration_fast" or "migration_M3b".
-#'   See details. The "migration_fast" only models D_(kk') for k!=k' in
-#'  equation (9) of Goel et al. (2026). The "migration_M3b" migration also 
-#'  models D_(kk') for k=k'. If "migration_fast" do not converge, use "migration_M3b". 
-#'  WILL: min 3 individuals in a deme 
+#'   See details. The "migration_fast" only models D_(kk') for k!=k' in equation
+#'   (9) of Goel et al. (2026). The "migration_M3b" migration also models
+#'   D_(kk') for k=k'. If "migration_fast" does not converge, use
+#'   "migration_M3b".
 #' @param max_attempts_mig integer, default 10. Number of times to try fitting
 #'   the migration model. If the model does not converge after
 #'   \code{max_attempts_mig} tries, the best fit model will be used.
@@ -143,33 +143,37 @@
 #' * stan_data and migration_data: Formatted data which was used by the GEA and
 #' migration models.
 #'
-#' 1_stan_data.RDS: A data list for inputs to structured.stan to run the GEA.
-#' 1_migration_data.RDS: A data list for inputs to migration_fast.stan.stan to 
+#' The model also saves the following outputs to 'files' or 'plots'
+#' directories:
+#' * 1_stan_data.RDS: A data list for inputs to structured.stan to run the GEA.
+#' * 1_migration_data.RDS: A data list for inputs to migration_fast.stan to
 #' estimate migration rates.
-#' 2_migration.RDS: Estimates of mean migration rate.
+#' * 2_migration.RDS: Estimates of mean migration rate.
 #' migration_map.pdf: A plot of relative migration rates as a function of
 #' distance and a network showing the migration rates on a 2D geographical map.
-#' 4_rho_kappa_mu_draw.RDS: posterior draws for rho, kappa, and mu 
-#' 4_beta_draw.RDS: posterior draws for sensitivity coefficients for each pair 
+#' * 4_rho_kappa_mu_draw.RDS: posterior draws for rho, kappa, and mu
+#' * 4_beta_draw.RDS: posterior draws for sensitivity coefficients for each pair
 #' of environment and loci
-#' 4_tau_draw.RDS: posterior draws for tau
-#' 4_beta_summary.RDS: summary statistics for the posterior distribution for 
+#' * 4_tau_draw.RDS: posterior draws for tau
+#' * 4_beta_summary.RDS: summary statistics for the posterior distribution for
 #' sensitivity coefficients for each pair of environment and loci
-#' 4_mlog_p.RDS: negative log probability that the sensitivity coefficients
+#' * 4_mlog_p.RDS: negative log probability that the sensitivity coefficients
 #' includes zero. They also represent the height of the Manhattan plot.
-#' 5_adaptive_loci.RDS: A list of inferred statistically significant loci and 
+#' * 5_adaptive_loci.RDS: A list of inferred statistically significant loci and
 #' corresponding environmental variable.
-#' manhattan.pdf: A plot of negative log probability that the sensitivity 
-#' coefficients includes zero as a function of loci location. Each location
-#' has N_env points corresponding to each environmental variable
-#' migration_sel_balance.pdf: A plot showing deviations of the allele freq.
+#' * manhattan.pdf: A plot of negative log probability that the sensitivity
+#' coefficients includes zero as a function of loci location. Each location has
+#' N_env points corresponding to each environmental variable
+#' * migration_sel_balance.pdf: A plot showing deviations of the allele freq.
 #' from the response curve due to migration selection balance
-#' GE_association.pdf: pots showing the best fit line between logit 
-#' transformation of allele frequencies in demes and environmental variables for 
+#' * GE_association.pdf: pots showing the best fit line between logit
+#' transformation of allele frequencies in demes and environmental variables for
 #' statistically significant loci.
-#' 6_Neff.RDS: A list of N_eff calculated analytically and usign stan for a 
+#' * 6_Neff.RDS: A list of N_eff calculated analytically and usign stan for a
 #' subset of loci.
 #' 
+#' Lastly, some stan models and their compilations will also be added to the
+#' 'stan' directory.
 #' 
 #' @examples
 #' # a basic run of the full pipeline
@@ -617,6 +621,11 @@ estimate_migration <- function(migration_data,
             length(data$pi_diag) == N_patch,
             all(!is.na(data$pi_off[upper.tri(data$pi_off)])),
             all(!is.na(data$pi_diag)))
+  
+  # sanity check number of samples per deme, warn if less than three.
+  if(any(data$N_table <= 3 & model == "migration_fast.stan")){
+    warning("Small (N < 4) patches detected. Convergence issues may arise; consider running the migration_M3b model if so.")
+  }
 
   ## Standardise DistM by SD of off-diagonal entries.
   DistM_std  <- data$DistM / stats::sd(data$DistM[upper.tri(data$DistM)])
@@ -662,6 +671,7 @@ estimate_migration <- function(migration_data,
   best_seed      <- NA_integer_
 
   model_label <- sub("\\.stan$", "", basename(STAN_MODEL))
+  converged <- FALSE
   for (attempt in seq_len(max_attempts)) {
     seed <- as.integer(Sys.time()) + attempt
     cat(sprintf("\n=== %s attempt %d/%d  (seed=%d) ===\n",
@@ -706,8 +716,17 @@ estimate_migration <- function(migration_data,
     if (div_pct < target_div_pct && rhat_pct < target_rhat_pct) {
       cat(sprintf("  ACCEPTED after %d attempt(s); seed=%d, div=%.2f%%, Rhat>1.05=%.2f%%.\n",
                   attempt, seed, div_pct, rhat_pct))
+      converged <- TRUE
       break
     }
+  }
+  
+  if(!converged){
+    msg <- "Migration model did not converge at target rhat and div."
+    if(model == "migration_fast.stan"){
+      msg <- paste0(msg, " Consider trying the migration_M3b model.\n")
+    }
+    warning(msg)
   }
 
   fit <- best_fit
