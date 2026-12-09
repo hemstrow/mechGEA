@@ -43,11 +43,11 @@
 #'   use that assessment for other genomic chunks (see
 #'   \code{stop_after_migration} in \code{\link{mechGEA}} to estimate migration
 #'   on one chunk and then stop the model).
-#' @param memory character, default "100G". Amount of memory to allocate to
+#' @param memory character, default "20G". Amount of memory to allocate to
 #'   each job. See SLURM "--mem" option details for format.
-#' @param job_time character, default "1-24:00:00" (two days). Amount of time
+#' @param job_time character, default "12:00:00" (twelve hours). Amount of time
 #'   to allocate to each job. See SLURM "-t" option details for format.
-#' @param cores integer, default 40. Number of cores to allocate for each job.
+#' @param cores integer, default 8. Number of cores to allocate for each job.
 #'   See SLURM "-n" option details.
 #' @param setup_env logical, default FALSE. If TRUE, will automatically attempt
 #'   to setup a conda environment with the name given in \code{conda_env} using

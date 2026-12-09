@@ -16,7 +16,10 @@ test_that("slurm_example", {
     prune_r2 = 0.7, # prune envs
     iter_sampling_mig = 100,
     iter_warmup_mig = 50,
-    max_treedepth_mig = 12
+    max_treedepth_mig = 12, 
+    memory = "100G", 
+    job_time = "1-24:00:00",
+    cores = "40"
     )
 
   # see if everything looks OK in the resulting file
