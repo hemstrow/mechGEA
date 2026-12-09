@@ -17,9 +17,9 @@ example_slurm_job(
   prune_r2 = 0.7,
   idp = 1,
   migration_results = NULL,
-  memory = "100G",
-  job_time = "1-24:00:00",
-  cores = "40",
+  memory = "20G",
+  job_time = "12:00:00",
+  cores = "8",
   setup_env = FALSE,
   setup_env_conda_path = "DEFAULT",
   ...
@@ -103,17 +103,17 @@ example_slurm_job(
 
 - memory:
 
-  character, default "100G". Amount of memory to allocate to each job.
+  character, default "20G". Amount of memory to allocate to each job.
   See SLURM "–mem" option details for format.
 
 - job_time:
 
-  character, default "1-24:00:00" (two days). Amount of time to allocate
-  to each job. See SLURM "-t" option details for format.
+  character, default "12:00:00" (twelve hours). Amount of time to
+  allocate to each job. See SLURM "-t" option details for format.
 
 - cores:
 
-  integer, default 40. Number of cores to allocate for each job. See
+  integer, default 8. Number of cores to allocate for each job. See
   SLURM "-n" option details.
 
 - setup_env:

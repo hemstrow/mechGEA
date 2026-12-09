@@ -55,9 +55,9 @@ SLURM configuration. See notes at the top of the file!</p>
 <span>  prune_r2 <span class="op">=</span> <span class="fl">0.7</span>,</span>
 <span>  idp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  migration_results <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  memory <span class="op">=</span> <span class="st">"100G"</span>,</span>
-<span>  job_time <span class="op">=</span> <span class="st">"1-24:00:00"</span>,</span>
-<span>  cores <span class="op">=</span> <span class="st">"40"</span>,</span>
+<span>  memory <span class="op">=</span> <span class="st">"20G"</span>,</span>
+<span>  job_time <span class="op">=</span> <span class="st">"12:00:00"</span>,</span>
+<span>  cores <span class="op">=</span> <span class="st">"8"</span>,</span>
 <span>  setup_env <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  setup_env_conda_path <span class="op">=</span> <span class="st">"DEFAULT"</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -134,17 +134,17 @@ on one chunk and then stop the model).</p></dd>
 
 
 <dt id="arg-memory">memory<a class="anchor" aria-label="anchor" href="#arg-memory"></a></dt>
-<dd><p>character, default "100G". Amount of memory to allocate to
+<dd><p>character, default "20G". Amount of memory to allocate to
 each job. See SLURM "–mem" option details for format.</p></dd>
 
 
 <dt id="arg-job-time">job_time<a class="anchor" aria-label="anchor" href="#arg-job-time"></a></dt>
-<dd><p>character, default "1-24:00:00" (two days). Amount of time
+<dd><p>character, default "12:00:00" (twelve hours). Amount of time
 to allocate to each job. See SLURM "-t" option details for format.</p></dd>
 
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>integer, default 40. Number of cores to allocate for each job.
+<dd><p>integer, default 8. Number of cores to allocate for each job.
 See SLURM "-n" option details.</p></dd>
 
 
